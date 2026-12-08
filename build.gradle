@@ -30,20 +30,6 @@ loom {
 
 }
 
-// The client source set has Java and no resources, so Loom still puts
-// build/resources/client on the dev classpath. Create it or the client logs
-// that the path is missing.
-def clientResourcesOutput = layout.buildDirectory.dir("resources/client")
-tasks.register("ensureClientResourcesDir") {
-	outputs.dir(clientResourcesOutput)
-	doLast {
-		clientResourcesOutput.get().asFile.mkdirs()
-	}
-}
-tasks.named("runClient") {
-	dependsOn("ensureClientResourcesDir")
-}
-
 fabricApi {
 	configureDataGeneration {
 		client = true

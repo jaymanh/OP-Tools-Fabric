@@ -3,16 +3,17 @@
   "pools": [
     {
       "rolls": 1,
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "op-tools:diamondium_block"
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
       ]
     }
-  ],
-  "random_sequence": "op-tools:blocks/diamondium_block"
+  ]
 }
