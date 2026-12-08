@@ -26,8 +26,12 @@ public class RefineryScreen extends AbstractContainerScreen<RefineryScreenHandle
 
     @Override
     public void extractBackground(GuiGraphicsExtractor context) {
-        int x = (width - imageWidth) / 2;
-        int y = (height - imageHeight) / 2;
+        // Container screens are in-game UI: the parent draws the world backdrop, then this
+        // blits the refinery texture in the same stratum. Slot tooltips are queued by
+        // SlotWidget during extractRenderState and flushed with the deferred elements.
+        super.extractBackground(context);
+        int x = this.leftPos;
+        int y = this.topPos;
 
         context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
         renderProgressArrow(context, x, y);
