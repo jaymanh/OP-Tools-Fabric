@@ -3,6 +3,7 @@ package jaymanh.optools.Blocks.CustomBlockTypes;
 import jaymanh.optools.Blocks.BlockEntitys.ModBlockEntitys;
 import jaymanh.optools.Blocks.BlockEntitys.RefineryBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
@@ -40,14 +41,18 @@ public class RefineryBlock extends BaseEntityBlock implements EntityBlock {
         Containers.updateNeighboursAfterDestroy(state, serverWorld, pos);
         super.affectNeighborsAfterRemoval(state, serverWorld, pos, moved);
     }
+
+    @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
-    protected int getComparatorOutput(BlockState state, Level world, BlockPos pos) {
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, Direction direction) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(world.getBlockEntity(pos));
     }
 
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide()){
             MenuProvider screenHandlerFactory = ((RefineryBlockEntity) world.getBlockEntity(pos));
