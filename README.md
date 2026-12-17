@@ -1,7 +1,7 @@
 # OP Tools
 OP tools is a small fabric mod that adds some overpowered tools and their ores.
 
-Supported Minecraft version: **26.4** (Fabric Loader 0.20.1, Fabric API 0.169.2+26.4). 
+Supported Minecraft version: **26.4.1** (Fabric Loader 0.20.1, Fabric API 0.169.5+26.4.1). 
 
 ## Modrinth page
 [OP Tools](https://modrinth.com/mod/op-tools)
